@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Connect - Anonymous College Groups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="background-blur"></div>
+  <div class="background-blur blur2"></div>
+
+  <div class="container">
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Campus Connect</h1>
+        <p>
+          A modern anonymous messaging platform designed for colleges and universities.
+          Students can join private college groups using random IDs that protect their identity.
+          Create discussion groups, collaborate with classmates, and chat securely.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <h2>Join Your College Group</h2>
+
+        <div class="input-group">
+          <label>College Name</label>
+          <input type="text" id="collegeName" placeholder="Enter college name" />
+        </div>
+
+        <div class="input-group">
+          <label>Group Name</label>
+          <input type="text" id="groupName" placeholder="Enter group name" />
+        </div>
+
+        <div class="input-group">
+          <label>Group Password</label>
+          <input type="password" id="groupPass" placeholder="Enter password" />
+        </div>
+
+        <button class="btn" onclick="joinGroup()">Enter Chat Room</button>
+      </div>
+    </section>
+
+    <section class="feature-section">
+      <h2>Why Students Love Campus Connect</h2>
+
+      <div class="features">
+        <div class="feature-card">
+          <h3>Anonymous IDs</h3>
+          <p>
+            Every student automatically gets a secure random ID to maintain privacy while interacting in groups.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>College-Based Groups</h3>
+          <p>
+            Students can create or join college groups instantly by entering the college name and password.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Message History</h3>
+          <p>
+            All chats are stored locally so users can revisit previous discussions and announcements.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Modern UI Design</h3>
+          <p>
+            Beautiful glassmorphism inspired interface with smooth animations and responsive layouts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+
+      <div class="sidebar">
+
+        <div class="profile-box">
+          <button onclick="logoutUser()" style="float:right;padding:6px 12px;border:none;border-radius:8px;background:#ef4444;color:white;cursor:pointer;">Logout</button>
+          <div class="avatar" id="avatar">A1</div>
+          <h3 id="userId">Anonymous</h3>
+          <p>Secure Anonymous Student</p>
+          <div style="margin-top:15px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button onclick="changeProfileName()" style="padding:8px 12px;border:none;border-radius:10px;background:#2563eb;color:white;cursor:pointer;">Edit Profile</button>
+            <button onclick="clearChats()" style="padding:8px 12px;border:none;border-radius:10px;background:#7c3aed;color:white;cursor:pointer;">Clear Chats</button>
+          </div>
+        </div>
+
+        <div class="group-list">
+          <h3>Your Current Group</h3>
+          <div class="group-item" id="currentGroup">
+            Group Name
+          </div>
+        </div>
+
+        <div class="history">
+          <h4>Previous Chat History</h4>
+          <ul id="historyList"></ul>
+        </div>
+
+      </div>
+
+      <div class="chat-area">
+
+        <div class="chat-header">
+          <div>
+            <h2 id="chatGroupTitle">College Group</h2>
+            <p id="chatInfo">Secure discussion room</p>
+          </div>
+
+          <div class="college-tag" id="collegeTag">College</div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div style="padding:15px 18px;background:rgba(255,255,255,0.04);display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <input type="file" id="fileUpload" onchange="uploadFile()" style="color:white;">
+          <button onclick="sendEmoji('😂')" style="padding:10px 14px;border:none;border-radius:10px;background:#0ea5e9;color:white;cursor:pointer;">😂</button>
+          <button onclick="sendEmoji('🔥')" style="padding:10px 14px;border:none;border-radius:10px;background:#8b5cf6;color:white;cursor:pointer;">🔥</button>
+          <button onclick="sendEmoji('❤️')" style="padding:10px 14px;border:none;border-radius:10px;background:#ec4899;color:white;cursor:pointer;">❤️</button>
+          <button onclick="sendEmoji('👍')" style="padding:10px 14px;border:none;border-radius:10px;background:#22c55e;color:white;cursor:pointer;">👍</button>
+        </div>
+
+        <div class="typing-area">
+          <input type="text" id="messageInput" placeholder="Type your message here..." />
+          <button onclick="sendMessage()">Send</button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>
+      <p>© 2026 Campus Connect | Anonymous Student Messaging Platform</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
